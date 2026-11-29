@@ -59,7 +59,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "Agent|SendMessage",
+        "matcher": "Agent|SendMessage|Bash",
         "hooks": [
           {
             "type": "command",
