@@ -110,6 +110,17 @@
           }
         ]
       }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/dotfiles/.claude/hooks/file-length.sh"
+          }
+        ]
+      }
     ]
   },
   "statusLine": {

@@ -17,3 +17,8 @@ emit_context() {
 emit_stop_block() {
   jq -n --arg r "$1" '{decision:"block",reason:$r}'
 }
+
+# Blocks after a PostToolUse call already ran, telling the model $1.
+emit_post_block() {
+  emit_stop_block "$1"
+}
