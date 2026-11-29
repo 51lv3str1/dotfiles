@@ -20,3 +20,12 @@ Brewfile\.lock\.json
 .+~
 \#.*\#
 \.DS_Store
+
+# DMS state lives in ~/.config/dms, which ~/.config/DankMaterialShell links
+# to; only its settings.json comes from here, through a hand-made link in
+# that dir. Stow cannot own a dir the shell writes into, so it skips it.
+^/\.config/DankMaterialShell
+
+# Claude Code's local settings for this repo as a project; linked into
+# ~/.claude they would apply to every project.
+^/\.claude/settings\.local\.json
