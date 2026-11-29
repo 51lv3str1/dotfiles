@@ -1,0 +1,13 @@
+#!/bin/sh
+# Fails when the message text on stdin carries an attribution trailer or
+# signature. The one definition of attribution, shared by the git
+# commit-msg hook and the Claude Code hook that checks gh text.
+
+# Forms an attribution takes in a commit, PR or issue text; bare words such
+# as a `.claude/` path are not attribution and must pass.
+signature='co-authored-by:|generated (with|by) |🤖|noreply@anthropic\.com'
+
+if grep -Eiq "$signature"; then
+  echo "Blocked: attribution found (a Co-Authored-By trailer, a 'Generated with' line, a bot emoji or a vendor noreply address). Remove it and retry." >&2
+  exit 1
+fi

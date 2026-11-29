@@ -12,7 +12,9 @@ wait for me.
 Reading, searching and inspecting need no permission. Do that freely.
 
 Git and GitHub (`git`, `gh`) are pre-approved: `settings.json` allows them,
-so commit, push, clone and open PRs without asking.
+so run them without asking. The exception is the destructive forms that
+`settings.json` lists under `ask`: those prompt me. A destructive form the
+list does not match still falls under the Git rules below.
 
 Being told to install or set up something is not permission to start. It
 scopes the work; I still approve each step that writes.

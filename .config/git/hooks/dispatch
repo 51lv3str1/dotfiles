@@ -1,0 +1,27 @@
+#!/bin/sh
+# Runs as a git hook while the global core.hooksPath points here. A hook
+# name links to this file only when git behaves the same whether that hook
+# is absent or exits 0 silently. push-to-checkout, proc-receive and
+# fsmonitor-watchman change what git does just by existing, so they are
+# not linked, and a repo's own copy of those three does not run.
+# For commit-msg it rejects attribution in the message file exactly as git
+# hands it over, comment lines included. For every linked hook it then runs
+# the repository's own hook of the same name.
+# Out of reach: a repo that sets its own core.hooksPath,
+# `git commit --no-verify`/`-n`, and `git -c core.hooksPath=...`; the
+# Claude Code permissions ask before the last two.
+name=$(basename "$0")
+here=$(cd "$(dirname "$0")" && pwd -P)
+
+if [ "$name" = commit-msg ]; then
+  "$here/attribution-check" < "$1" || exit 1
+fi
+
+# The repo's own hooks dir; `--git-path hooks` would return this dir. A
+# hook can fire before the repo exists (reference-transaction during
+# `git init`): there is no repo hook to run then.
+common_dir=$(git rev-parse --git-common-dir 2>/dev/null) || exit 0
+repo_hook="$common_dir/hooks/$name"
+[ -x "$repo_hook" ] || exit 0
+[ "$(cd "$(dirname "$repo_hook")" && pwd -P)" = "$here" ] && exit 0
+exec "$repo_hook" "$@"
