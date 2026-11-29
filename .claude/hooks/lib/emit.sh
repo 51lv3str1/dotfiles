@@ -8,9 +8,14 @@ emit_decision() {
     '{hookSpecificOutput:{hookEventName:"PreToolUse",permissionDecision:$d,permissionDecisionReason:$r}}'
 }
 
+# Adds $2 to the model's context on hook event $1.
+emit_event_context() {
+  jq -n --arg e "$1" --arg m "$2" '{hookSpecificOutput:{hookEventName:$e,additionalContext:$m}}'
+}
+
 # Adds $1 to the model's context before a PreToolUse call runs.
 emit_context() {
-  jq -n --arg m "$1" '{hookSpecificOutput:{hookEventName:"PreToolUse",additionalContext:$m}}'
+  emit_event_context PreToolUse "$1"
 }
 
 # Keeps the model from stopping, telling it $1.

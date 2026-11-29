@@ -121,6 +121,16 @@
           }
         ]
       }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/dotfiles/.claude/hooks/blocked-reread.sh"
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
