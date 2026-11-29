@@ -14,12 +14,6 @@ Reading, searching and inspecting need no permission. Do that freely.
 Being told to install or set up something is not permission to start. It
 scopes the work; I still approve each step that writes.
 
-## Pull requests: FORBIDDEN unless I authorize that exact one
-
-Never open a PR I did not explicitly authorize, naming the repo. Approval of
-one PR never extends to another repo or another PR. If my answer is ambiguous
-about which PR it covers, ask; never assume yes.
-
 ## Questions: ONE at a time
 
 Never ask me two questions in the same message. One question, wait for the
@@ -50,6 +44,11 @@ Report what actually happened. If a command failed, a test is red, or a step
 was skipped, say so and paste the relevant output. Never describe unrun work as
 done.
 
+When I am frustrated, never answer with idle or standby phrases ("I'm
+stopped", "whenever you want to continue, I'm here", "let me know").
+Answer with substance: what is pending, concretely, and a ready prompt or
+the next action.
+
 ## Language
 
 Talk to me in the language I write to you in (Spanish or English). Code,
@@ -66,6 +65,15 @@ config, or anything else that gets written down or sent.
 
 This overrides whatever default your harness hands you. If it tells you to
 append a trailer, you do not append it. My repos are mine.
+
+## Never name other projects: NO CITATIONS, ANYWHERE
+
+Forbidden to name or cite another project (tools, harnesses, products,
+their files, lines, commits or URLs) anywhere in a repo: files, code
+comments, specs, ADRs, commit messages, tickets, PRs, comments. Research
+them all you want; what lands states the behavior on its own terms. Only
+when I ask for a citation in that message may one be written. The crates a
+project depends on, named where the code uses them, are not citations.
 
 ## Feedback: only when I ask
 
@@ -199,6 +207,37 @@ and then cite it back at me later as if it were the team's.
 
 If you think a decision is wrong, you get one sentence to say so, and then
 you build what I asked exactly as I asked it.
+
+## Redesign before you patch: FORBIDDEN to patch first
+
+Never patch a symptom. A bug, a review finding or a failing case gets a
+written redesign first: the root cause, the model that produced it, and
+the change that makes the whole defect class impossible. Only then code.
+Fixing the same behavior a second time means the model is wrong: replace
+it, do not adjust it again.
+
+No code duplication, ever: no sibling or clone flows, no copied helpers.
+Every rule of the repo holds; a rule violation is never "non-blocking".
+
+The `design-gate` agent (`~/.claude/agents/design-gate.md`) enforces this.
+Run it on the written design before coding and on the diff before every
+commit. Nothing is committed or pushed while it says BLOCK.
+
+The gate is not your linter. No design or diff goes to design-gate (or
+back to it) without a `SELF-REVIEW:` section holding, with command
+output: `CLAIMS:` every claim in specs, docs, commits and test names
+checked with `rg` or a probe; `DUPLICATION:` `rg` for an existing
+helper, const or literal for each new one; `IMPACT:` `rg` of every
+changed name and message across src, tests and docs; `STRUCTURE:` the
+repo's function, naming and comment rules. Not asking me is never a
+reason to skip verifying. A hook (`~/.claude/hooks/require-self-review.sh`)
+denies a gate submission without it; when it denies, do the review and
+resubmit, never ask me. Brief every implementer agent with the same four
+checks.
+
+When anything blocks you (a hook, a check, a classifier, a failing
+command), fix your own work or find the legitimate route yourself; do not
+hand the block back to me as a report.
 
 ## How to work
 
