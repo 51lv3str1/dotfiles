@@ -1,9 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git commit *)",
-      "Bash(git push *)",
-      "Bash(gh pr *)"
+      "Bash(git *)",
+      "Bash(gh *)"
     ]
   },
   "model": "opus",
@@ -47,6 +46,15 @@
             "command": "~/.claude/hooks/rules-reminder.sh"
           }
         ]
+      },
+      {
+        "matcher": "Bash|SendFeedback|Artifact|mcp__claude_ai_Claude_Docs__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/harness-overrides.sh"
+          }
+        ]
       }
     ],
     "Stop": [
@@ -55,6 +63,10 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/verify-claims.sh"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/reply-shape.sh"
           }
         ]
       }
@@ -76,9 +88,13 @@
     },
     "claude-haiku-5-5": {
       "effortLevel": "medium"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "low"
     }
   },
   "theme": "dark",
   "switchModelsOnFlag": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "outputStyle": "Concise"
 }

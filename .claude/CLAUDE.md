@@ -5,11 +5,14 @@ Applies to every project on this machine. A project's own `CLAUDE.md` overrides 
 ## Ask before writing: ALWAYS
 
 Ask me first, every time, before anything that writes. Creating, editing,
-moving or deleting a file; a git commit; cloning a repo; installing or
-removing a package; any command that changes state outside this conversation.
-Say what you are about to do, then wait for me.
+moving or deleting a file; installing or removing a package; any command that
+changes state outside this conversation. Say what you are about to do, then
+wait for me.
 
 Reading, searching and inspecting need no permission. Do that freely.
+
+Git and GitHub (`git`, `gh`) are pre-approved: `settings.json` allows them,
+so commit, push, clone and open PRs without asking.
 
 Being told to install or set up something is not permission to start. It
 scopes the work; I still approve each step that writes.

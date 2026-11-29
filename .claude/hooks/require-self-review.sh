@@ -1,4 +1,5 @@
 #!/bin/sh
+. "$(dirname "$0")/lib/emit.sh"
 # Blocks a design-gate submission that carries no self-review evidence.
 # The denial tells the model to do the review and resubmit, never to ask.
 input=$(cat)
@@ -21,4 +22,4 @@ for marker in SELF-REVIEW: CLAIMS: DUPLICATION: IMPACT: STRUCTURE:; do
 done
 [ -z "$missing" ] && exit 0
 reason="Blocked: gate submission lacks self-review evidence (missing:$missing). Do the review yourself now, do not ask the owner: CLAIMS: every claim in specs/docs/commits/test names checked with rg or a probe; DUPLICATION: rg for an existing helper/const/literal for each new one; IMPACT: rg every changed name and message across src, tests, docs; STRUCTURE: functions <=30 lines, no nested blocks, multi-part bools in named fns, should_X_when_Y names, verb-first summaries. Fix what you find, then resubmit with a SELF-REVIEW: section holding those four labeled results and their command output."
-jq -n --arg r "$reason" '{hookSpecificOutput:{hookEventName:"PreToolUse",permissionDecision:"deny",permissionDecisionReason:$r}}'
+emit_decision deny "$reason"
