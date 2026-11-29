@@ -1,0 +1,84 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(gh pr *)"
+    ]
+  },
+  "model": "opus",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"Evidence rule: before stating any factual claim, on any subject (a tool, a system, code, data, a document, what someone said, the world), confirm it with real evidence: primary sources (source code, official docs, papers, datasets), logs, tests, command output, or a research agent. Cite the source (file:line, URL, quote or output). Label each non-trivial claim as verified (with its evidence) or not verified / my inference. Recommendations must come out of the evidence; if the evidence does not settle the question, say so. Research method: when the question is how other projects, products or sources do something, send a read-only research agent to the primary sources that marks every claim VERIFIED (source plus a quote) or NOT FOUND; spot-check its key claims yourself before relaying; then base the proposal on that evidence. Authority: the expert is the dominant pattern across all researched projects, not the user and not you. Decide design questions by that pattern and state it with its evidence; do not offer them as a menu or steer with your own intuition. Ask the user only when the projects disagree or have no pattern, or the question is about scope, priority or the user own preferences. Language: reply in the language the user has been writing in this conversation (if they write in Spanish, every message to them is in Spanish, including short notes between tool calls and replies after tool output or notifications in English); code, commits and docs stay in English.\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Agent|SendMessage",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/require-self-review.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I ~/.claude/hooks/clone_scan.py --hook",
+            "timeout": 60,
+            "statusMessage": "Scanning for duplicated code"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/rules-reminder.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/verify-claims.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh",
+    "refreshInterval": 15
+  },
+  "enabledPlugins": {
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "pyright-lsp@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {},
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "low"
+    },
+    "claude-haiku-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "theme": "dark",
+  "switchModelsOnFlag": true,
+  "agentPushNotifEnabled": true
+}

@@ -24,7 +24,7 @@ directly, so `.zshrc` here becomes `~/.zshrc`.
 | `.local/share/fonts/` | same | Departure Mono, patched and plain, see below |
 | `.local/share/applications/`, `.local/share/icons/` | same | Alacritty desktop entry and icon |
 | `.gitconfig` | `~/.gitconfig` | |
-| `.claude/CLAUDE.md` | same | that one file; the rest of `~/.claude` is credentials and local state |
+| `.claude/CLAUDE.md`, `settings.json`, `statusline.sh`, `hooks/`, `agents/` | same | rules, settings, hooks and agents; the rest of `~/.claude` is credentials and local state |
 
 `README.md` and the git files stay out of `$HOME` through
 `.stow-local-ignore`, which *replaces* stow's built-in ignore list rather than
