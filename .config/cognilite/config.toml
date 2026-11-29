@@ -1,13 +1,14 @@
-last_model = "Qwen3.8-Flash-Next-UD-IQ1_S"
-context_window_tokens = 33792
+context_window_tokens = 131072
 default_max_tokens = 32768
 icon_style = "nerd"
 max_loaded_models = 1
+last_target = "local/Qwen3.8-Flash-Next-UD-IQ1_S"
 
 [theme]
 name = "catppuccin-mocha"
 
 [presets]
+global = ""
 mode = "per-model"
 
 [presets.ornith]
@@ -26,7 +27,11 @@ fit-target = "256"
 fit-target = "512"
 threads = "24"
 
-[presets.flash-next-q4]
+[presets.flash-next-iq1-262k]
+cache-type-k = "q8_0"
+cache-type-v = "q8_0"
+batch-size = "2048"
+ubatch-size = "2048"
 fit-target = "512"
 threads = "24"
 
@@ -34,13 +39,19 @@ threads = "24"
 fit-target = "512"
 threads = "24"
 
+[presets.flash-next-iq4xs-262k]
+cache-type-k = "q8_0"
+cache-type-v = "q8_0"
+ubatch-size = "1024"
+fit-target = "512"
+threads = "24"
+
 [presets.models]
+"Qwen3.8-Flash-Next-UD-IQ4_XS" = "flash-next-iq4xs-262k"
 "Ornith-1.5-9B-Q8_0" = "ornith"
 "Qwen3.6-35B-A3B-MXFP4_MOE" = "qwen3.6"
 "Qwen3.8-27B-UD-Q4_K_S" = "qwen3.8-27b"
-"Qwen3.8-Flash-Next-UD-IQ1_S" = "flash-next-iq1"
-"Qwen3.8-Flash-Next-UD-Q4_K_XL" = "flash-next-q4"
-"Qwen3.8-Flash-Next-UD-IQ4_XS" = "flash-next-iq4xs"
+"Qwen3.8-Flash-Next-UD-IQ1_S" = "flash-next-iq1-262k"
 
 [delegation]
 general = "gemma4:e2b"
@@ -63,3 +74,15 @@ tts_model = "~/.local/share/cognilite/models/tts/chatterbox-multilingual.gguf"
 tts_mmproj = "~/.local/share/cognilite/models/tts/chatterbox-multilingual-mmproj.gguf"
 tts_lang = "es"
 autoplay = false
+
+[remotes.macos]
+ssh = "lucassilvestri@macos.home.arpa"
+
+[remotes.uplink]
+ssh = "silver@uplink.home.arpa"
+
+[remotes.beelink]
+ssh = "silver@beelink.home.arpa"
+
+[remotes.mobian]
+ssh = "mobian@mobian.home.arpa"
