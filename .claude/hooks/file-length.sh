@@ -14,7 +14,7 @@ esac
 [ -f "$file" ] || exit 0
 root=$(git -C "$(dirname "$file")" rev-parse --show-toplevel 2>/dev/null) || exit 0
 grep -qF "$RULE_TEXT" "$root/AGENTS.md" 2>/dev/null || exit 0
-count=$(awk '
+count=$(awk -v q="'" '
   function is_ident(ch) { return ch ~ /[A-Za-z0-9_]/ }
   # An r at i opens a raw string when it starts a token, alone or after
   # the b or c prefix of a byte or C raw string.
@@ -45,8 +45,8 @@ count=$(awk '
         raw = substr(line, i + 1, RLENGTH - 1); str = 1; i += 1 + RLENGTH; continue
       }
       if (c == "\"") { raw = ""; str = 1; i++; continue }
-      if (c == "\x27" && substr(line, i + 1, 1) == "\\") { j = index(substr(line, i + 2), "\x27"); i += (j ? j + 2 : 2); continue }
-      if (c == "\x27" && substr(line, i + 2, 1) == "\x27") { i += 3; continue }
+      if (c == q && substr(line, i + 1, 1) == "\\") { j = index(substr(line, i + 2), q); i += (j ? j + 2 : 2); continue }
+      if (c == q && substr(line, i + 2, 1) == q) { i += 3; continue }
       i++
     }
     if (code) n++
