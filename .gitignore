@@ -7,9 +7,12 @@ local.zsh
 local.toml
 
 # stow folds ~/.config/cognilite into the repo, so everything cognilite writes
-# there lands here. The MCP driver token is a credential; .tmp files are its
-# atomic-write staging; dated backups stay on the machine that made them.
+# there lands here. The MCP driver and web tokens are credentials; .tmp files
+# are its atomic-write staging; the .lock file is its runtime config lock;
+# dated backups stay on the machine that made them.
 .config/cognilite/mcp-token
+.config/cognilite/web-token
+.config/cognilite/.config.toml.lock
 .config/cognilite/**/*.tmp
 *.bak.*
 
