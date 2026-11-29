@@ -7,18 +7,25 @@
 # Commands that publish work: a commit, a push or a merge.
 publish_pattern='(^|[;&|[:space:]])(git( -C [^[:space:]]+)? (commit|push)|gh pr merge)([[:space:]]|$)'
 
+# Bash commands that may write a file: editors run as scripts, file
+# utilities, git commands that rewrite the tree, and any redirect that is
+# not to /dev/null or another descriptor. A false match only asks for a
+# fresh review; a miss would let a stale one pass.
+writes='git (rm|mv|apply|checkout|restore) |sed -i|python3? |perl |\btee |\b(cp|mv|rm|touch|install) |>>? *(?!/dev/null|&)\S'
+
 # Prints what the assistant itself wrote after the last file change in the
 # transcript at $1: its prose and its Bash commands. Prose said just before a
 # tool call is not in the transcript yet, so a review also counts when a Bash
 # command carries it. Hook messages and denials quote the markers and are not
-# the assistant's, so they never count.
+# the assistant's, so they never count. A command carrying the review is not
+# a change, though its text names write commands.
 review_since_last_change() {
   [ -r "$1" ] || return 0
-  jq -rs '
+  jq -rs --arg writes "$writes" '
     def blocks: if (.message.content | type) == "array" then .message.content[] else empty end;
+    def bash_write: (.input.command // "") | test($writes) and (test("SELF-REVIEW:") | not);
     def change: .type == "assistant" and any(blocks; .type == "tool_use" and
-      ((.name | test("^(Write|Edit|NotebookEdit)$")) or
-       (.name == "Bash" and ((.input.command // "") | test("git (rm|mv) |sed -i")))));
+      ((.name | test("^(Write|Edit|NotebookEdit)$")) or (.name == "Bash" and bash_write)));
     . as $all
     | ([range(length) | select($all[.] | change)] | last // -1) as $last
     | $all[$last + 1:][] | select(.type == "assistant") | blocks

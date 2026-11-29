@@ -236,8 +236,8 @@ helper, const or literal for each new one; `IMPACT:` `rg` of every
 changed name and message across src, tests and docs; `STRUCTURE:` the
 repo's function, naming and comment rules. Not asking me is never a
 reason to skip verifying. A hook (`~/.claude/hooks/require-self-review.sh`)
-denies a gate submission without it; when it denies, do the review and
-resubmit, never ask me. Brief every implementer agent with the same four
+denies a gate submission, commit, push or merge without it; when it
+denies, do the review and resubmit, never ask me. Brief every implementer agent with the same four
 checks.
 
 When anything blocks you (a hook, a check, a classifier, a failing

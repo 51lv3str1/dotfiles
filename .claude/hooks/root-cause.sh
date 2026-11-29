@@ -32,13 +32,17 @@ edited_paths() {
   jq -rs --arg id "$call_id" "$CHANGES_DEF"'changes[] | select(.change) | target' "$transcript" | sort -u
 }
 
-# Prints every reply text written after the last change to $1; the newest
-# text may not be in the transcript yet, so the whole span counts.
+# Prints every reply text and Bash command written after the last change to
+# $1. Prose said just before a tool call may not be in the transcript yet,
+# so markers carried by a Bash command count too; hook output never does.
 window_text() {
   jq -rs --arg id "$call_id" --arg path "$1" "$CHANGES_DEF"'
     changes as $parts
     | ([$parts | to_entries[] | select(.value.change and (.value | target) == $path) | .key] | max // -1) as $last
-    | [$parts | to_entries[] | select(.key > $last and .value.type == "text") | .value.text] | join("\n")
+    | [$parts | to_entries[] | select(.key > $last) | .value
+       | if .type == "text" then .text
+         elif .type == "tool_use" and .name == "Bash" then .input.command // empty
+         else empty end] | join("\n")
   ' "$transcript"
 }
 
