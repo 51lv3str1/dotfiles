@@ -95,6 +95,15 @@
             "command": "~/dotfiles/.claude/hooks/harness-overrides.sh"
           }
         ]
+      },
+      {
+        "matcher": "Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/dotfiles/.claude/hooks/root-cause.sh"
+          }
+        ]
       }
     ],
     "Stop": [

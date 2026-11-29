@@ -6,21 +6,21 @@
 . "$(dirname "$0")/lib/reread.sh"
 input=$(cat)
 [ "$(printf '%s' "$input" | jq -r '.stop_hook_active // false')" = "true" ] && exit 0
-transcript=$(printf '%s' "$input" | jq -r '.transcript_path // ""')
-[ -f "$transcript" ] || exit 0
 
 # Word budget of a reply; longer answers need the owner to have asked.
 max_words=150
 
-# Prints the last reply's prose: code fences, inline code and URLs hold
-# commands and syntax (Rust's `?`, `?a=1`), not questions or prose.
+# Prints the last reply's prose, from the Stop input: the transcript is
+# written asynchronously and may still hold an older reply. Code fences,
+# inline code and URLs hold commands and syntax (Rust's `?`, `?a=1`), not
+# questions or prose.
 last_prose() {
-  jq -rs '[.[] | select(.type == "assistant") | .message.content[]? | select(.type == "text") | .text] | last // ""' "$1" |
+  printf '%s' "$1" | jq -r '.last_assistant_message // ""' |
     awk '/^[[:space:]]*```/{f=!f; next} !f' |
     sed -E 's/`[^`]*`//g; s#[a-z]+://[^[:space:]]+##g'
 }
 
-prose=$(last_prose "$transcript")
+prose=$(last_prose "$input")
 # A question ends in `?` followed by a space or the end of a line.
 questions=$(printf '%s\n' "$prose" | grep -Eo '\?([[:space:]]|$)' | wc -l)
 words=$(printf '%s' "$prose" | wc -w)
