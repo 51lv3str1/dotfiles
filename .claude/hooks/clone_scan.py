@@ -45,7 +45,7 @@ KEYWORDS = set(
 TRIVIAL = {"", "{", "}", "(", ")", "[", "]", "};", "),", "})", "],", "},", "]);", "));"}
 DECLARATIVE = re.compile(
     r"^(#!?\[.*\]?|(pub(\([a-z]+\))? )?I: .*,?|I,|I \{|I\(|I \{ I: I \},?|I::I \{|\.\.|I: I"
-    r"|\|? ?(Self|I)::I( \{ \.\. \}|\(I\))?( => .*)?,?)$"
+    r"|(pub(\([a-z]+\))? )?(const|static) I: .*|\|? ?(Self|I)::I( \{ \.\. \}|\(I\))?( => .*)?,?)$"
 )
 SKIPPED_PREFIXES = ("use ", "pub use ", "pub(crate) use ", "mod ", "pub mod ", "pub(crate) mod ", "pub(super) mod ", "#[path", "//")
 
