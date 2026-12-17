@@ -8,8 +8,7 @@
 # hands it over, comment lines included. For every linked hook it then runs
 # the repository's own hook of the same name.
 # Out of reach: a repo that sets its own core.hooksPath,
-# `git commit --no-verify`/`-n`, and `git -c core.hooksPath=...`; the
-# Claude Code permissions ask before the last two.
+# `git commit --no-verify`/`-n`, and `git -c core.hooksPath=...`.
 name=$(basename "$0")
 here=$(cd "$(dirname "$0")" && pwd -P)
 

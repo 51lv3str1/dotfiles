@@ -22,14 +22,10 @@ Brewfile.lock.json
 # yazi flavours: package.toml locks them, `ya pkg install` fetches them.
 .config/yazi/flavors/
 
-# Track the rules, settings, hooks and agents; the rest of ~/.claude is
-# credentials and local state.
+# Track only the status line; the rest of ~/.claude is rules, settings,
+# credentials and local state kept per machine.
 .claude/*
-!.claude/CLAUDE.md
-!.claude/settings.json
 !.claude/statusline.sh
-!.claude/hooks/
-!.claude/agents/
 
 # Backups made while migrating files into this repo.
 *.bak

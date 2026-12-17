@@ -1,7 +1,6 @@
 #!/bin/sh
 # Fails when the message text on stdin carries an attribution trailer or
-# signature. The one definition of attribution, shared by the git
-# commit-msg hook and the Claude Code hook that checks gh text.
+# signature. Run by the git commit-msg hook.
 
 # Forms an attribution takes in a commit, PR or issue text; bare words such
 # as a `.claude/` path are not attribution and must pass.
