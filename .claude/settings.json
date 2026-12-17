@@ -1,0 +1,7 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "~/dotfiles/.claude/statusline.sh",
+    "refreshInterval": 15
+  }
+}
