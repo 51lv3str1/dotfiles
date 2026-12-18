@@ -1,6 +1,5 @@
-# Interactive zsh. Anything bash needs too goes in ~/.config/shell/env.sh.
-
-[ -r "$HOME/.config/shell/env.sh" ] && . "$HOME/.config/shell/env.sh"
+# Interactive zsh. Anything bash needs too goes in ~/.config/shell/env.sh,
+# which .zshenv has already sourced: nothing between the two touches PATH.
 
 # --- History ------------------------------------------------------------
 HISTFILE="$HOME/.zsh_history"
@@ -19,7 +18,8 @@ setopt PUSHD_IGNORE_DUPS
 unsetopt BEEP
 
 # --- Completion ---------------------------------------------------------
-# After env.sh: brew's shellenv is what puts its site-functions on fpath.
+# env.sh, from .zshenv, ran brew's shellenv, which puts its site-functions on
+# fpath.
 autoload -Uz compinit
 _zcompcache="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
 [ -d "$_zcompcache" ] || mkdir -p "$_zcompcache"

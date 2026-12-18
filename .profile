@@ -9,11 +9,13 @@
 #umask 022
 
 # Shared environment (Homebrew, PATH, aliases) for bash and zsh alike.
-# Sourced here too, not only in .bashrc, because .bashrc returns early for
-# non-interactive shells -- scripts and services would otherwise lack brew.
-if [ -r "$HOME/.config/shell/env.sh" ]; then
-    . "$HOME/.config/shell/env.sh"
-fi
+# An interactive bash gets it from .bashrc, sourced below. Every other login
+# shell gets it here: .bashrc returns early for non-interactive shells, and
+# sh never reads it -- scripts and services would otherwise lack brew.
+case "${BASH_VERSION:+bash}:$-" in
+    bash:*i*) ;;
+    *) [ -r "$HOME/.config/shell/env.sh" ] && . "$HOME/.config/shell/env.sh" ;;
+esac
 
 # if running bash
 if [ -n "$BASH_VERSION" ]; then
