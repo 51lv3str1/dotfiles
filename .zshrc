@@ -65,6 +65,10 @@ command -v fzf >/dev/null 2>&1 && source <(fzf --zsh)
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]] && source "$SDKMAN_DIR/bin/sdkman-init.sh"
 
+# --- zoxide -------------------------------------------------------------
+# `z` and `zi`; plain `cd` is left alone. Ahead of the plugins, like fzf.
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
+
 # --- Plugins ------------------------------------------------------------
 # brew where there is one, the distro's own share/ otherwise: apt uses
 # /usr/share, Arch nests them under zsh/plugins.

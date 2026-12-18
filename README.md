@@ -24,7 +24,7 @@ directly, so `.zshrc` here becomes `~/.zshrc`.
 | `.local/share/fonts/` | same | Departure Mono, patched and plain, see below |
 | `.local/share/applications/`, `.local/share/icons/` | same | Alacritty desktop entry and icon |
 | `.gitconfig` | `~/.gitconfig` | |
-| `.claude/statusline.sh` | same | Claude Code status line; the rest of `~/.claude` stays per machine |
+| `.claude/CLAUDE.md`, `settings.json`, `statusline.sh` | same | Claude Code instructions, settings and status line; the rest of `~/.claude` is credentials and local state |
 
 `README.md` and the git files stay out of `$HOME` through
 `.stow-local-ignore`, which *replaces* stow's built-in ignore list rather than
@@ -197,7 +197,7 @@ drop anything installed there by another means.
 | `stow` | installs this repo |
 | `tmux` | multiplexer |
 | `yazi` | file manager; `env.sh` wraps it as `y` for the cwd and for chafa |
-| `zoxide` | directory jumping; nothing here wires it into `cd` yet |
+| `zoxide` | directory jumping: `.zshrc` and `.bashrc` give `z` and `zi`, `cd` stays plain |
 | `zsh-autosuggestions` | sourced by `.zshrc` |
 | `zsh-syntax-highlighting` | sourced last by `.zshrc`, order matters |
 

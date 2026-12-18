@@ -110,3 +110,7 @@ fi
 if command -v starship >/dev/null 2>&1; then
     eval "$(starship init bash)"
 fi
+
+# `z` and `zi`; plain `cd` is left alone. After starship: both hook the
+# prompt, and zoxide's init appends to PROMPT_COMMAND rather than replacing it.
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash)"
