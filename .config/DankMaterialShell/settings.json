@@ -195,8 +195,32 @@
         "clock",
         "weather",
         "clipboard",
-        "cpuUsage",
-        "memUsage",
+        {
+          "enabled": true,
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
+        },
+        {
+          "enabled": true,
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
+        },
         "notificationButton",
         "battery",
         "controlCenterButton"
@@ -378,7 +402,7 @@
       "widgetFollowInterfaceStyle": true
     }
   ],
-  "configVersion": 43,
+  "configVersion": 52,
   "dockConfigs": [
     {
       "id": "dock",
@@ -397,6 +421,7 @@
       "spacing": 4,
       "itemSpacing": 4,
       "margin": 0,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
@@ -404,10 +429,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -459,5 +486,7 @@
   "fontFamily": "DepartureMono Nerd Font",
   "springBounce": 1,
   "lockBeforeSuspend": false,
-  "loginctlLockIntegration": false
+  "loginctlLockIntegration": false,
+  "motionDuration": 0,
+  "controlCenterColumns": 8
 }
