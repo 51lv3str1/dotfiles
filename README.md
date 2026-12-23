@@ -146,10 +146,17 @@ back to the Debian pool. `timedatectl` reports whether it took.
 Homebrew everywhere it can be, since it is the only package manager common to
 every machine.
 
+    brew install rustup
+    export PATH="$(brew --prefix rustup)/bin:$PATH"
+    rustup default stable
     brew bundle --file=~/dotfiles/Brewfile
 
+rustup goes first because the Brewfile lists crates too, and `brew bundle`
+installs brew's own `rust` when it finds no `cargo` on PATH. The `export` is
+only for this first run; `env.sh` does it from then on.
+
 `Brewfile` is the inventory below in machine-readable form. Keep the two in
-step: `brew leaves` is what belongs in it, and `brew list --formula` is that
+step: `brew leaves` plus the crates below is what belongs in it, and `brew list --formula` is that
 plus everything that came along as a dependency.
 
 yazi's flavour is not versioned either: `package.toml` locks a revision and
@@ -158,10 +165,11 @@ fresh machine, once the formulae are in:
 
     ya pkg install
 
-Rust toolchain, then the binaries built from crates.io:
+The wasm target that `wasm-bindgen` needs, and Alacritty wherever there is a
+display:
 
-    rustup default stable
-    cargo install alacritty cargo-update
+    rustup target add wasm32-unknown-unknown
+    cargo install alacritty
 
 ### Inventory
 
@@ -203,8 +211,18 @@ drop anything installed there by another means.
 
 Casks are macOS-only in general, but `claude-code` installs on Linux too.
 
-From cargo, for what brew does not carry: `alacritty`, and `cargo-update`,
-whose binaries are `cargo-install-update` and `cargo-install-update-config`.
+From crates.io, through the `cargo` lines in the Brewfile:
+
+| Crate | Why |
+|---|---|
+| `cargo-llvm-cov` | test coverage |
+| `cargo-mutants` | mutation testing |
+| `cargo-update` | upgrades the rest; its binaries are `cargo-install-update` and `cargo-install-update-config` |
+| `wasm-bindgen-cli` | JS bindings for wasm; has to match the `wasm-bindgen` version a project locks |
+
+`alacritty` comes from cargo too, but by hand: the headless box skips it, and
+the Brewfile is shared. `brew bundle cleanup` therefore lists it as extra on
+the other machines, so do not run that with `--force` there.
 
 Upgrades go through the `update` function in `env.sh`, which runs apt, cargo
 and brew in turn.
@@ -314,6 +332,9 @@ the other machines.
 From a fresh Debian with nothing but git and brew:
 
     git clone git@github.com:51lv3str1/dotfiles.git ~/dotfiles
+    brew install rustup
+    export PATH="$(brew --prefix rustup)/bin:$PATH"
+    rustup default stable
     brew bundle --file=~/dotfiles/Brewfile
     stow -d ~/dotfiles -t ~ .
     sudo apt install zsh
@@ -323,7 +344,7 @@ Bundle before stow: stow itself comes out of the Brewfile. zsh comes from apt
 rather than brew, for the reason under Inventory.
 
 Skip `cargo install alacritty` here, and the `-dev` packages that go with it:
-there is no display to draw on. `cargo install cargo-update` still applies.
+there is no display to draw on. The crates in the Brewfile still apply.
 
 There is no desktop, but there is a monitor, so the VTs are what gets used.
 kmscon owns them: it replaces the kernel console with its own terminal

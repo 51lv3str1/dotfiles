@@ -35,3 +35,11 @@ brew "zsh-syntax-highlighting"
 
 # Casks are macOS-only in general; this one installs on linuxbrew too.
 cask "claude-code"
+
+# From crates.io. These need rustup's cargo on PATH: without one, bundle
+# installs brew's own rust next to it. alacritty stays out, since the headless
+# box must not build it.
+cargo "cargo-llvm-cov"
+cargo "cargo-mutants"
+cargo "cargo-update"
+cargo "wasm-bindgen-cli"
