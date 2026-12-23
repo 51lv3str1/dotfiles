@@ -22,12 +22,15 @@ Brewfile.lock.json
 # yazi flavours: package.toml locks them, `ya pkg install` fetches them.
 .config/yazi/flavors/
 
-# Track the global instructions, settings and status line; the rest of
-# ~/.claude is credentials and local state kept per machine.
+# Track the global instructions, settings, status line and personal skills;
+# the rest of ~/.claude is credentials and local state kept per machine.
+# skills/synced comes down from the claude.ai account on its own.
 .claude/*
 !.claude/CLAUDE.md
 !.claude/settings.json
 !.claude/statusline.sh
+!.claude/skills/
+.claude/skills/synced/
 
 # Backups made while migrating files into this repo.
 *.bak

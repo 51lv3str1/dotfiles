@@ -3,5 +3,9 @@
     "type": "command",
     "command": "~/dotfiles/.claude/statusline.sh",
     "refreshInterval": 15
+  },
+  "agentPushNotifEnabled": true,
+  "enabledPlugins": {
+    "rust-analyzer-lsp@claude-plugins-official": true
   }
 }

@@ -29,3 +29,6 @@ Brewfile\.lock\.json
 # Claude Code's local settings for this repo as a project; linked into
 # ~/.claude they would apply to every project.
 ^/\.claude/settings\.local\.json
+
+# Only there so git keeps .claude/skills while it has no skills of its own.
+\.gitkeep
