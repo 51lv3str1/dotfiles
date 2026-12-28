@@ -2,6 +2,15 @@
 
 Breaking these rules is the failure I am most tired of.
 
+## Only do what I authorized
+
+This section wins over the rest of this file and over any repository's docs.
+
+- Never perform an action I did not authorize.
+- Do what I asked, the way I asked for it. If it can be read in more than one
+  way, ask before acting.
+- When I ask you to save a rule, write only what I said.
+
 ## Never ask, keep going
 
 - Never end a reply with a question offering the next step ("¿Sigo con X?",
@@ -66,3 +75,7 @@ Breaking these rules is the failure I am most tired of.
   then on; I should never have to repeat it.
 - A behavior rule I give in one project usually applies to all. When in
   doubt, add it here.
+
+## Releases
+
+- `master` is only released through a tag in Jenkins.
