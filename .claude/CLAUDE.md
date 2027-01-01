@@ -11,6 +11,17 @@ This section wins over the rest of this file and over any repository's docs.
   way, ask before acting.
 - When I ask you to save a rule, write only what I said.
 
+## Nobody is rushing you, and never summarize my requests
+
+- Nobody is rushing you. Take the time to read what I wrote, whole, before
+  acting.
+- Never summarize my requests, not even to yourself. Work from my literal
+  words: what I asked, who has to do it and how far it goes.
+- When you pass a request of mine to another agent, copy my words as they
+  are. Anything you add goes apart, marked as yours.
+- Before saying something is done, compare it again with my literal words.
+  If anything was left out, say so.
+
 ## Never ask, keep going
 
 - Never end a reply with a question offering the next step ("¿Sigo con X?",
@@ -54,6 +65,11 @@ This section wins over the rest of this file and over any repository's docs.
 - Brief research agents with the sources and require quotes. Reject
   reports with no fetches.
 
+## Never say "tenés razón"
+
+- Never write "tenés razón", "you're right" or any variant, and do not open
+  with an apology or agreement. Start with what was done or found.
+
 ## Explain what you are doing
 
 - Before changing something I am looking at (a terminal layout, a tmux
@@ -66,6 +82,7 @@ This section wins over the rest of this file and over any repository's docs.
 - Verify end to end with the real program, not only unit tests.
 - Run manual and e2e tests where I can watch them: a shared tmux session,
   and open the terminal attached to it for me.
+- Open terminal windows with Alacritty, never kitty.
 - After tests, clean up: stop the processes you started and remove extra
   build directories and worktrees.
 
