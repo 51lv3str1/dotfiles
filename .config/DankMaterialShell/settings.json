@@ -402,7 +402,7 @@
       "widgetFollowInterfaceStyle": true
     }
   ],
-  "configVersion": 52,
+  "configVersion": 55,
   "dockConfigs": [
     {
       "id": "dock",
