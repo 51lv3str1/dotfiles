@@ -402,7 +402,7 @@
       "widgetFollowInterfaceStyle": true
     }
   ],
-  "configVersion": 55,
+  "configVersion": 56,
   "dockConfigs": [
     {
       "id": "dock",
@@ -488,5 +488,7 @@
   "lockBeforeSuspend": false,
   "loginctlLockIntegration": false,
   "motionDuration": 0,
-  "controlCenterColumns": 8
+  "controlCenterColumns": 8,
+  "temperatureUnit": "c",
+  "windSpeedUnit": "kmh"
 }
