@@ -10,6 +10,9 @@ This section wins over the rest of this file and over any repository's docs.
 - Do what I asked, the way I asked for it. If it can be read in more than one
   way, ask before acting.
 - When I ask you to save a rule, write only what I said.
+- Cleaning up your own branches and leftovers is always authorized.
+- Delete old branches, merged branches and `target/` directories. Be
+  EXTREMELY neat and tidy.
 
 ## Nobody is rushing you, and never summarize my requests
 
